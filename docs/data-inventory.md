@@ -11,6 +11,7 @@ Kinds: `real` (recorded on hardware), `simulated` (generated from a known model)
 | Dataset | Robot | Study | Kind | Role | Files | Size | Provenance |
 |---|---|---|---|---|---:|---:|---|
 | `ur10-identification-truth` | UR10 | Dynamic identification | simulated | train + held-out validation | 7 | 1.6 MB | examples/ur10/data/README.md; docs/development/ur10-dynamic-truth-fixture.md |
+| `ur10-friction-truth` | UR10 | Dynamic identification with joint friction | simulated | train + tuning + held-out validation | 5 | 1.9 MB | examples/ur10/friction_truth.py; docs/development/ur10-friction-study/README.md |
 | `ur10-hand-eye` | UR10 | Hand-eye calibration | real (unconfirmed) | calibration; k-fold within one session | 2 | 6.5 KB | examples/ur10/data/README.md; docs/development/ur10-hand-eye.md |
 | `ur10-calibration-simulation` | UR10 | Calibration | unspecified (unconfirmed) | unknown | 1 | 6.7 KB |  |
 | `tiago-identification-2021-07` | TIAGo | Dynamic identification | real | training; slow run held out for cross-run validation | 4 | 3.8 MB | examples/tiago/data/README.md; docs/development/tiago-signal-audit-2026-10-03.md |
@@ -66,6 +67,18 @@ Simulated truth fixture: known inertias, exact clock and RNEA effort, 2400 train
 | `examples/ur10/data/truth/truth_parameters.csv` | 60 | 3187 | `bc39953ab222dcda` |
 | `examples/ur10/data/truth/ur10_truth.urdf` |  | 22865 | `e3ce01ca3579c6a2` |
 | `examples/ur10/data/truth/validation.csv` | 800 | 398559 | `3dec2056016206f2` |
+
+### `ur10-friction-truth`
+
+Known-truth drivetrain fixture: the rigid truth fixture's inertias and train/validation motion plus a third Fourier 'tuning' trajectory, with effort = RNEA + reflected inertia * ddq + smooth Stribeck friction. Noise is drawn at load time (seeded), never stored.
+
+| File | Rows | Bytes | sha256 (first 16) |
+|---|---:|---:|---|
+| `examples/ur10/data/friction_truth/manifest.json` |  | 8979 | `500d7b71091b41e8` |
+| `examples/ur10/data/friction_truth/train.csv` | 2400 | 1213723 | `6b10ff5d2be014ac` |
+| `examples/ur10/data/friction_truth/truth_drivetrain.yaml` |  | 403 | `990be2ccd22d2eb5` |
+| `examples/ur10/data/friction_truth/tuning.csv` | 800 | 395750 | `f617b6910aa57d5f` |
+| `examples/ur10/data/friction_truth/validation.csv` | 800 | 396381 | `6b7b72992c268a04` |
 
 ### `ur10-hand-eye`
 

@@ -1,0 +1,337 @@
+{
+  "data": {
+    "fixture": "data/friction_truth (friction_truth.py)",
+    "rows": {
+      "train": 2400,
+      "tuning": 800,
+      "validation": 800
+    },
+    "effort_noise_sigma_nm": {
+      "shoulder_pan_joint": 0.10357237524289538,
+      "shoulder_lift_joint": 0.38738597787341356,
+      "elbow_joint": 0.2833479792636786,
+      "wrist_1_joint": 0.0329549574971319,
+      "wrist_2_joint": 0.01398061572371504,
+      "wrist_3_joint": 0.013780932673170782
+    },
+    "low_speed_threshold_rad_s": 0.05
+  },
+  "tuned_widths": {
+    "smooth": {
+      "type": "smooth_coulomb_viscous",
+      "epsilon": 0.005
+    },
+    "stribeck": {
+      "type": "smooth_stribeck",
+      "epsilon": 0.01,
+      "v_s": 0.08
+    }
+  },
+  "tuning_grid": {
+    "smooth": [
+      {
+        "epsilon": 0.005,
+        "v_s": null,
+        "tuning_nrmse_pct": 6.517008830579443
+      },
+      {
+        "epsilon": 0.01,
+        "v_s": null,
+        "tuning_nrmse_pct": 8.79803336111418
+      },
+      {
+        "epsilon": 0.02,
+        "v_s": null,
+        "tuning_nrmse_pct": null,
+        "rejected": "smooth: physical fit not accepted (cvxopt: error; qics: optimal; a link is not physically feasible)"
+      },
+      {
+        "epsilon": 0.05,
+        "v_s": null,
+        "tuning_nrmse_pct": 14.398530965083744
+      },
+      {
+        "epsilon": 0.1,
+        "v_s": null,
+        "tuning_nrmse_pct": 16.031976142416354
+      }
+    ],
+    "stribeck": [
+      {
+        "epsilon": 0.005,
+        "v_s": 0.03,
+        "tuning_nrmse_pct": 6.110838073509606
+      },
+      {
+        "epsilon": 0.005,
+        "v_s": 0.05,
+        "tuning_nrmse_pct": 5.0569532075770445
+      },
+      {
+        "epsilon": 0.005,
+        "v_s": 0.08,
+        "tuning_nrmse_pct": 4.411787307372445
+      },
+      {
+        "epsilon": 0.005,
+        "v_s": 0.12,
+        "tuning_nrmse_pct": 4.412392264067575
+      },
+      {
+        "epsilon": 0.005,
+        "v_s": 0.2,
+        "tuning_nrmse_pct": 4.825602598441589
+      },
+      {
+        "epsilon": 0.01,
+        "v_s": 0.03,
+        "tuning_nrmse_pct": 4.551958550443113
+      },
+      {
+        "epsilon": 0.01,
+        "v_s": 0.05,
+        "tuning_nrmse_pct": 3.6827142107530197
+      },
+      {
+        "epsilon": 0.01,
+        "v_s": 0.08,
+        "tuning_nrmse_pct": 3.5952530167123116
+      },
+      {
+        "epsilon": 0.01,
+        "v_s": 0.12,
+        "tuning_nrmse_pct": 4.241686251467165
+      },
+      {
+        "epsilon": 0.01,
+        "v_s": 0.2,
+        "tuning_nrmse_pct": 5.376426293195718
+      },
+      {
+        "epsilon": 0.02,
+        "v_s": 0.03,
+        "tuning_nrmse_pct": null,
+        "rejected": "stribeck: physical fit not accepted (cvxopt: error; qics: optimal; a link is not physically feasible)"
+      },
+      {
+        "epsilon": 0.02,
+        "v_s": 0.05,
+        "tuning_nrmse_pct": 4.463541104430927
+      },
+      {
+        "epsilon": 0.02,
+        "v_s": 0.08,
+        "tuning_nrmse_pct": 5.5368736467422615
+      },
+      {
+        "epsilon": 0.02,
+        "v_s": 0.12,
+        "tuning_nrmse_pct": null,
+        "rejected": "stribeck: physical fit not accepted (cvxopt: error; qics: optimal; a link is not physically feasible)"
+      },
+      {
+        "epsilon": 0.02,
+        "v_s": 0.2,
+        "tuning_nrmse_pct": 8.430934542905975
+      },
+      {
+        "epsilon": 0.05,
+        "v_s": 0.03,
+        "tuning_nrmse_pct": 5.243542746273777
+      },
+      {
+        "epsilon": 0.05,
+        "v_s": 0.05,
+        "tuning_nrmse_pct": 5.869008643699234
+      },
+      {
+        "epsilon": 0.05,
+        "v_s": 0.08,
+        "tuning_nrmse_pct": 8.883662885699392
+      },
+      {
+        "epsilon": 0.05,
+        "v_s": 0.12,
+        "tuning_nrmse_pct": 11.03082677881556
+      },
+      {
+        "epsilon": 0.05,
+        "v_s": 0.2,
+        "tuning_nrmse_pct": 13.036632446036812
+      },
+      {
+        "epsilon": 0.1,
+        "v_s": 0.03,
+        "tuning_nrmse_pct": 7.754656802052668
+      },
+      {
+        "epsilon": 0.1,
+        "v_s": 0.05,
+        "tuning_nrmse_pct": 6.408675119835586
+      },
+      {
+        "epsilon": 0.1,
+        "v_s": 0.08,
+        "tuning_nrmse_pct": null,
+        "rejected": "stribeck: physical fit not accepted (cvxopt: error; qics: optimal; a link is not physically feasible)"
+      },
+      {
+        "epsilon": 0.1,
+        "v_s": 0.12,
+        "tuning_nrmse_pct": 12.66726361291571
+      },
+      {
+        "epsilon": 0.1,
+        "v_s": 0.2,
+        "tuning_nrmse_pct": 15.56049933741548
+      }
+    ]
+  },
+  "overall_heldout": {
+    "nominal": {
+      "mean_nrmse_true_pct": 60.797891686673374,
+      "max_rmse_true_nm": 10.522652360483983,
+      "mean_low_speed_rmse_nm": 4.809696268425383
+    },
+    "rigid_only": {
+      "mean_nrmse_true_pct": 60.049094383523446,
+      "max_rmse_true_nm": 8.847003274178753,
+      "mean_low_speed_rmse_nm": 4.531591419194823
+    },
+    "sign": {
+      "mean_nrmse_true_pct": 12.244559889405279,
+      "max_rmse_true_nm": 3.3832209386662266,
+      "mean_low_speed_rmse_nm": 2.50026591157665
+    },
+    "smooth": {
+      "mean_nrmse_true_pct": 5.823490945461387,
+      "max_rmse_true_nm": 1.7801924829537101,
+      "mean_low_speed_rmse_nm": 1.3742030641956668
+    },
+    "stribeck": {
+      "mean_nrmse_true_pct": 3.4889055480391034,
+      "max_rmse_true_nm": 1.0248339565854896,
+      "mean_low_speed_rmse_nm": 1.061515134395794
+    }
+  },
+  "fit": {
+    "rigid_only": {
+      "runtime_s": 1.3767147230100818,
+      "solver": "direct: cvxopt: optimal; all links feasible",
+      "n_parameters": 60
+    },
+    "sign": {
+      "runtime_s": 1.7035234240465797,
+      "solver": "direct: cvxopt: error; qics: optimal; all links feasible",
+      "n_parameters": 78
+    },
+    "smooth": {
+      "runtime_s": 1.553748931037262,
+      "solver": "direct: cvxopt: optimal; all links feasible",
+      "n_parameters": 78
+    },
+    "stribeck": {
+      "runtime_s": 1.5763756119995378,
+      "solver": "direct: cvxopt: optimal; all links feasible",
+      "n_parameters": 84
+    }
+  },
+  "parity": {
+    "rigid_only": {
+      "urdf_vs_fit_rnea_max_nm": 7.111111699487083e-11,
+      "runtime_vs_in_memory_max_nm": 5.694289484381443e-11
+    },
+    "sign": {
+      "urdf_vs_fit_rnea_max_nm": 9.228529052052181e-11,
+      "runtime_vs_in_memory_max_nm": 6.650680006714538e-11
+    },
+    "smooth": {
+      "urdf_vs_fit_rnea_max_nm": 7.612754870933713e-11,
+      "runtime_vs_in_memory_max_nm": 6.328093604679452e-11
+    },
+    "stribeck": {
+      "urdf_vs_fit_rnea_max_nm": 1.4026113603904378e-10,
+      "runtime_vs_in_memory_max_nm": 1.1951328815484885e-10
+    }
+  },
+  "error_decomposition_heldout": {
+    "rigid_only": {
+      "inertial_rmse_nm (links + rotor vs truth)": {
+        "shoulder_pan_joint": 1.2992,
+        "shoulder_lift_joint": 1.6572,
+        "elbow_joint": 2.0724,
+        "wrist_1_joint": 0.5921,
+        "wrist_2_joint": 0.5086,
+        "wrist_3_joint": 0.4404
+      },
+      "friction_rmse_nm (vs truth friction)": {
+        "shoulder_pan_joint": 8.4393,
+        "shoulder_lift_joint": 8.428,
+        "elbow_joint": 5.9376,
+        "wrist_1_joint": 1.7594,
+        "wrist_2_joint": 1.613,
+        "wrist_3_joint": 1.6572
+      }
+    },
+    "sign": {
+      "inertial_rmse_nm (links + rotor vs truth)": {
+        "shoulder_pan_joint": 0.6846,
+        "shoulder_lift_joint": 0.7534,
+        "elbow_joint": 1.0858,
+        "wrist_1_joint": 0.2162,
+        "wrist_2_joint": 0.1344,
+        "wrist_3_joint": 0.1522
+      },
+      "friction_rmse_nm (vs truth friction)": {
+        "shoulder_pan_joint": 1.1817,
+        "shoulder_lift_joint": 3.2321,
+        "elbow_joint": 1.3413,
+        "wrist_1_joint": 0.2272,
+        "wrist_2_joint": 0.1861,
+        "wrist_3_joint": 0.3893
+      }
+    },
+    "smooth": {
+      "inertial_rmse_nm (links + rotor vs truth)": {
+        "shoulder_pan_joint": 0.1689,
+        "shoulder_lift_joint": 0.444,
+        "elbow_joint": 0.4703,
+        "wrist_1_joint": 0.092,
+        "wrist_2_joint": 0.0835,
+        "wrist_3_joint": 0.0944
+      },
+      "friction_rmse_nm (vs truth friction)": {
+        "shoulder_pan_joint": 0.7139,
+        "shoulder_lift_joint": 1.6024,
+        "elbow_joint": 1.2143,
+        "wrist_1_joint": 0.1274,
+        "wrist_2_joint": 0.1364,
+        "wrist_3_joint": 0.1151
+      }
+    },
+    "stribeck": {
+      "inertial_rmse_nm (links + rotor vs truth)": {
+        "shoulder_pan_joint": 0.2664,
+        "shoulder_lift_joint": 0.5238,
+        "elbow_joint": 0.3464,
+        "wrist_1_joint": 0.0773,
+        "wrist_2_joint": 0.0678,
+        "wrist_3_joint": 0.0709
+      },
+      "friction_rmse_nm (vs truth friction)": {
+        "shoulder_pan_joint": 0.2483,
+        "shoulder_lift_joint": 0.714,
+        "elbow_joint": 0.2799,
+        "wrist_1_joint": 0.0832,
+        "wrist_2_joint": 0.0291,
+        "wrist_3_joint": 0.0516
+      }
+    }
+  },
+  "selected_model": "stribeck",
+  "mass_ratio_bounds": [
+    0.7,
+    1.3
+  ],
+  "prior_weight": 0.01
+}

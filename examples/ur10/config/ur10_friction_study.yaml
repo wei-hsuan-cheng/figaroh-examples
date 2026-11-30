@@ -1,0 +1,33 @@
+# UR10 friction study (friction_study.py): the known-truth drivetrain fixture
+# (data/friction_truth, friction_truth.py) fitted with joint friction and
+# actuator (reflected) inertia, physically constrained fit, friction and
+# inertia amplitudes bounded at zero. friction_study.py sets
+# problem.friction_model per candidate (sign, tanh, smooth Stribeck).
+extends: "ur10_unified_config.yaml"
+
+tasks:
+  identification:
+    problem:
+      model_components:
+        friction: true
+        actuator_inertia: true
+        joint_offset: false
+      friction_model:
+        type: coulomb_viscous
+    data:
+      validation_data_file: "data/friction_truth/validation.csv"
+    select_stage: physical_fit
+    physical_fit:
+      solver: cvxopt
+      # cvxopt can break down numerically (math domain error in its scaling
+      # update) on this problem; QICS is upstream's declared fallback (CI, TX40).
+      second_solver: qics
+      mass_min: 1.0e-6
+      # Tikhonov weight towards the nominal URDF, chosen on the tuning split
+      # (1e-4..10 swept, friction_study.md): at 1e-6 the eliminated
+      # shoulder_lift link mass drifts to 60-300 kg to satisfy the LMIs.
+      prior_weight: 1.0e-2
+      nonnegative_extras: true
+      # link masses within 0.7..1.3x the nominal URDF (CAD-level trust); the
+      # torque data alone cannot place mass along the unidentifiable directions
+      mass_ratio_bounds: [0.7, 1.3]

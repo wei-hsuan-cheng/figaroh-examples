@@ -17,6 +17,18 @@
       "provenance": "examples/ur10/data/README.md; docs/development/ur10-dynamic-truth-fixture.md"
     },
     {
+      "id": "ur10-friction-truth",
+      "robot": "UR10",
+      "study": "Dynamic identification with joint friction",
+      "kind": "simulated",
+      "role": "train + tuning + held-out validation",
+      "description": "Known-truth drivetrain fixture: the rigid truth fixture's inertias and train/validation motion plus a third Fourier 'tuning' trajectory, with effort = RNEA + reflected inertia * ddq + smooth Stribeck friction. Noise is drawn at load time (seeded), never stored.",
+      "paths": [
+        "examples/ur10/data/friction_truth/"
+      ],
+      "provenance": "examples/ur10/friction_truth.py; docs/development/ur10-friction-study/README.md"
+    },
+    {
       "id": "ur10-hand-eye",
       "robot": "UR10",
       "study": "Hand-eye calibration",
@@ -1604,6 +1616,29 @@
       "sha256": "31d5a3d56cbb5ea3f69775a3f2620bbe31cb750e68c6a2258ed585c3f01cdfd6",
       "bytes": 5458,
       "rows": 23
+    },
+    "examples/ur10/data/friction_truth/manifest.json": {
+      "sha256": "500d7b71091b41e8261f70f41f61b4f146fedf518ae8f8472dc1a34a23c6539e",
+      "bytes": 8979
+    },
+    "examples/ur10/data/friction_truth/train.csv": {
+      "sha256": "6b10ff5d2be014ace4127fb8e6ed378030d2f27791b766d24460cba4cc779179",
+      "bytes": 1213723,
+      "rows": 2400
+    },
+    "examples/ur10/data/friction_truth/truth_drivetrain.yaml": {
+      "sha256": "990be2ccd22d2eb59c14ccaf8c1efa07894a9e87798c07924c567f475532103e",
+      "bytes": 403
+    },
+    "examples/ur10/data/friction_truth/tuning.csv": {
+      "sha256": "f617b6910aa57d5f0da1bb49e82616ea82db87f221856c9cf9b511ffe3ea348b",
+      "bytes": 395750,
+      "rows": 800
+    },
+    "examples/ur10/data/friction_truth/validation.csv": {
+      "sha256": "6b7b72992c268a040839fcc63c82606a839f62cd4fa6284b24b58a21d75e5419",
+      "bytes": 396381,
+      "rows": 800
     },
     "examples/ur10/data/hand_eye_protocol.yaml": {
       "sha256": "2e40e86d2cf8a806dc59531a601d3d97137f8465e44a5314b3304b1839b54299",

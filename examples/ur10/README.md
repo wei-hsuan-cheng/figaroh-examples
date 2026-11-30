@@ -79,6 +79,13 @@ The log-Cholesky physical fit is compared against OLS and corrected OLS+SDP on
 the same fixture by `log_cholesky_benchmark.py` (simulated data; core `devel`
 ≥ 21994ed): see [LC1](../../docs/development/ur10-log-cholesky-lc1.md).
 
+Joint friction and rotor inertia: `friction_truth.py` builds a known-truth
+drivetrain fixture (`data/friction_truth`: smooth Stribeck friction, reflected
+inertia, train/tuning/held-out splits) and `friction_study.py` compares sign,
+tanh and smooth Stribeck friction models (core `problem.friction_model`), exports
+the identified URDF plus a drivetrain sidecar and checks runtime parity. Results:
+[UR10 friction study](../../docs/development/ur10-friction-study/README.md).
+
 #### Problem Statement
 Accurate dynamic models are essential for:
 - High-performance motion control with feedforward compensation

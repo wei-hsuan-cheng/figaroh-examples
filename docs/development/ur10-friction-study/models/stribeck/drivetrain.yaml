@@ -1,0 +1,85 @@
+schema_version: 1
+robot_urdf: identified.urdf
+joint_names:
+- shoulder_pan_joint
+- shoulder_lift_joint
+- elbow_joint
+- wrist_1_joint
+- wrist_2_joint
+- wrist_3_joint
+convention: joint_side_motor_equivalent
+units: SI
+friction_formula: (fs + fst*exp(-(v/v_s)^2))*tanh(v/epsilon) + fv*v
+joint_parameters:
+  shoulder_pan_joint:
+    gear_ratio: 101.0
+    reflected_inertia_kg_m2: 0.11605707708751982
+    torque_feedback_scale: 1.0
+    measurement_bias_nm: null
+    friction:
+      model: smooth_stribeck
+      coulomb_nm: 5.9148022818339605
+      viscous_nm_s_per_rad: 4.069930398136443
+      epsilon_rad_s: 0.01
+      stribeck_delta_nm: 3.4204138410799483
+      v_s_rad_s: 0.08
+  shoulder_lift_joint:
+    gear_ratio: 101.0
+    reflected_inertia_kg_m2: 0.010249259013711121
+    torque_feedback_scale: 1.0
+    measurement_bias_nm: null
+    friction:
+      model: smooth_stribeck
+      coulomb_nm: 5.710125710578029
+      viscous_nm_s_per_rad: 4.3970121028361655
+      epsilon_rad_s: 0.01
+      stribeck_delta_nm: -3.098486774915844e-10
+      v_s_rad_s: 0.08
+  elbow_joint:
+    gear_ratio: 101.0
+    reflected_inertia_kg_m2: 0.4955225408575705
+    torque_feedback_scale: 1.0
+    measurement_bias_nm: null
+    friction:
+      model: smooth_stribeck
+      coulomb_nm: 3.8327215505692926
+      viscous_nm_s_per_rad: 2.7987901864531124
+      epsilon_rad_s: 0.01
+      stribeck_delta_nm: 2.5684257616062514
+      v_s_rad_s: 0.08
+  wrist_1_joint:
+    gear_ratio: 101.0
+    reflected_inertia_kg_m2: 0.07797432322334413
+    torque_feedback_scale: 1.0
+    measurement_bias_nm: null
+    friction:
+      model: smooth_stribeck
+      coulomb_nm: 1.1576180373548484
+      viscous_nm_s_per_rad: 0.6135924946488702
+      epsilon_rad_s: 0.01
+      stribeck_delta_nm: 0.702126849979229
+      v_s_rad_s: 0.08
+  wrist_2_joint:
+    gear_ratio: 101.0
+    reflected_inertia_kg_m2: 0.08654004924414958
+    torque_feedback_scale: 1.0
+    measurement_bias_nm: null
+    friction:
+      model: smooth_stribeck
+      coulomb_nm: 1.1869337322010658
+      viscous_nm_s_per_rad: 0.6240970573123211
+      epsilon_rad_s: 0.01
+      stribeck_delta_nm: 0.6247351770124695
+      v_s_rad_s: 0.08
+  wrist_3_joint:
+    gear_ratio: 101.0
+    reflected_inertia_kg_m2: 0.07164557742013049
+    torque_feedback_scale: 1.0
+    measurement_bias_nm: null
+    friction:
+      model: smooth_stribeck
+      coulomb_nm: 1.2095885199302385
+      viscous_nm_s_per_rad: 0.6159425967319551
+      epsilon_rad_s: 0.01
+      stribeck_delta_nm: 0.6908062885623256
+      v_s_rad_s: 0.08

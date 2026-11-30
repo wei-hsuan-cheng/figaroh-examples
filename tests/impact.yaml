@@ -35,6 +35,7 @@ robots:
       - tests/test_ur10_hand_eye_protocol.py
       - tests/test_ur10_hand_eye_reference_run.py
       - tests/test_ur10_hand_eye_truth.py
+      - tests/test_ur10_friction_study.py
       - tests/test_ur10_identification_truth.py
       - tests/test_ur10_log_cholesky_benchmark.py
       - tests/test_ur10_physical_comparison.py
